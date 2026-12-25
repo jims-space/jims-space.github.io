@@ -1,25 +1,20 @@
 # jims-space.github.io
 
-The Jims tools, and the short address that leads to the [Jims website](https://github.com/jims-space/jims-site).
+Shared files for the Jims sites, and forwarding pages for old addresses.
 
-All of them are listed at https://jims-space.github.io/tools/
+| Site | Repo | What's there |
+|---|---|---|
+| [Website](https://jims-space.github.io/jims-site/) | [jims-site](https://github.com/jims-space/jims-site) | The public site, the academy and the crew room: handbook, quiz, radio, Lawn Duty and hangar |
+| [Brand kit](https://jims-space.github.io/brand-kit/) | [brand-kit](https://github.com/jims-space/brand-kit) | Downloads, and the makers: stationery, posters, medals, Employee of the Month, briefings, reports and overlays |
+| [Video maker](https://jims-space.github.io/video-maker/) | [video-maker](https://github.com/jims-space/video-maker) | Intros, outros and bulletins |
 
-| Folder | What it does |
+| Folder here | What it holds |
 |---|---|
-| `tools/` | The page that lists everything |
-| `report/` | After-action report, invoice and Discord post |
-| `briefing/` | Op briefing card, slides and Discord post |
-| `poster/` | Poster maker |
-| `quiz/` | Which corps are you? |
-| `overlays/` | Stream overlays for OBS |
-| `handbook/` | Field handbook and recruit checklist |
-| `lawn-duty/` | The game |
-| `hangar/` | Ships in Jims colours |
-| `shared/` | Fonts, drawing, forms and styles used by all of them |
+| `shared/` | Fonts, drawing, forms, styles and the video player, used by all three sites |
+| `training/` | The academy's films. `name.mp4`, `name-discord.mp4` and `name.jpg` |
+| `radio/` | Jims Radio's songs, ads and bulletins |
+| `refit/` | Three ideas for a different home page |
 
-- `index.html` forwards the front page to the website.
-- `404.html` forwards short page addresses, so `/charter.html` opens the charter.
+Every other folder only forwards to where its page lives now, so old links and OBS scenes keep working. `404.html` also forwards short addresses such as `/charter.html`.
 
-There is nothing to build. Each tool is one page and one script. Pictures come from the website, so keep `jims-site` published. What people type stays in their own browser.
-
-To change the website itself, edit [jims-site](https://github.com/jims-space/jims-site).
+There is nothing to build. What people type stays in their own browser.

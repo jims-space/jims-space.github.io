@@ -49,7 +49,11 @@ let tm;
 export function say(t){let e=$('#say');if(!e){e=document.createElement('p');e.id='say';e.setAttribute('role','status');document.body.append(e)}e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2600)}
 export async function copyText(t){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return say('Your browser blocked copying. Select the text and copy it.')}say('Copied. Paste it into Discord.')}
 export async function copyPicture(cv){try{await navigator.clipboard.write([new ClipboardItem({'image/png':blobOf(cv)})]);say('Picture copied. Paste it into Discord.')}catch{say('Your browser can’t copy pictures. Save it instead.')}}
-export const savePicture=async(cv,name)=>{download(await blobOf(cv),slug(name)+'.png');say('Saved')};
+// PNG unless "Save as" in the brand kit says otherwise. Browsers can't write AVIF, so that becomes WebP, and Safari falls back to PNG
+export const savePicture=async(cv,name)=>{
+  let f='';try{f=localStorage.jimsFormat||''}catch{}
+  if(f==='jpg'){const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const x=c.getContext('2d');x.fillStyle=C.void;x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0);cv=c}
+  const b=await blobOf(cv,f==='jpg'?'image/jpeg':f?'image/webp':'image/png',.9);download(b,slug(name)+({'image/jpeg':'.jpg','image/webp':'.webp'}[b.type]||'.png'));say('Saved')};
 /* ---- forms ----
  field: {k:key, l:label, t:'text'|'area'|'num'|'select'|'photo'|'date'|'check', o:options, ph:placeholder, half:true} */
 export function store(key,def){let s={};try{s=JSON.parse(localStorage.getItem('jims-'+key))||{}}catch{}const v={...def,...s};for(const k in def)if(typeof v[k]!==typeof def[k])v[k]=def[k];return v}
