@@ -54,15 +54,17 @@ export const savePicture=async(cv,name)=>{download(await blobOf(cv),slug(name)+'
  field: {k:key, l:label, t:'text'|'area'|'num'|'select'|'photo'|'date'|'check', o:options, ph:placeholder, half:true} */
 export function store(key,def){let s={};try{s=JSON.parse(localStorage.getItem('jims-'+key))||{}}catch{}const v={...def,...s};for(const k in def)if(typeof v[k]!==typeof def[k])v[k]=def[k];return v}
 export const keep=(key,v)=>{try{const{photo,...r}=v;localStorage.setItem('jims-'+key,JSON.stringify(r))}catch{}};
-export function form(el,fields,v,change){el.innerHTML=fields.map(f=>{if(f.h)return`<h3>${f.h}</h3>`;const id='f-'+f.k,val=esc(v[f.k]??'');let c;
+export function form(el,fields,v,change){el.innerHTML=fields.map(f=>{if(f.h)return`<h3>${f.h}</h3>`;if(f.g)return`<details class="wide grp" data-g="${esc(f.g)}"><summary>${f.g}</summary><div class="form">`;if(f.e)return'</div></details>';const id='f-'+f.k,val=esc(v[f.k]??'');let c;
  if(f.t==='area')c=`<textarea id="${id}" rows="${f.rows||4}" placeholder="${esc(f.ph||'')}">${val}</textarea>`;
  else if(f.t==='select')c=`<select id="${id}">${Object.entries(f.o).map(([a,b])=>`<option value="${esc(a)}"${a===v[f.k]?' selected':''}>${esc(b)}</option>`).join('')}</select>`;
  else if(f.t==='num')c=`<span class="num"><button type="button" data-d="-1" aria-label="One fewer">−</button><input id="${id}" type="number" min="0" max="999" value="${val}"><button type="button" data-d="1" aria-label="One more">+</button></span>`;
+ else if(f.t==='color')c=`<input id="${id}" type="color" value="${val}">`;
+ else if(f.t==='range')c=`<input id="${id}" type="range" min="${f.min??0}" max="${f.max??100}" step="${f.step??1}" value="${val}">`;
  else if(f.t==='check')return`<label class="chk ${f.half?'half':''}"><input id="${id}" type="checkbox"${v[f.k]?' checked':''}>${f.l}</label>`;
  else if(f.t==='photo')c=`<select id="${id}">${Object.entries(PICS).map(([a,b])=>`<option value="${a}"${a===v[f.k]?' selected':''}>${b}</option>`).join('')}<option value="own"${v[f.k]==='own'&&v.photo?' selected':''}>Your own picture</option></select><input id="${id}-file" type="file" accept="image/*" aria-label="Choose your own picture">`;
  else c=`<input id="${id}" type="${f.t==='date'?'datetime-local':'text'}" value="${val}" placeholder="${esc(f.ph||'')}" maxlength="${f.max||120}">`;
  return`<div class="f${f.half?' half':''}"><label for="${id}">${f.l}</label>${c}</div>`}).join('');
- for(const f of fields){if(f.h)continue;const i=$('#f-'+f.k,el);i.addEventListener('input',()=>{v[f.k]=f.t==='check'?i.checked:f.t==='num'?clamp(parseInt(i.value)||0,0,999):i.value;if(f.t==='photo'&&i.value==='own'&&!v.photo){$('#f-'+f.k+'-file',el).click();return}change(f.k)});
+ for(const f of fields){if(f.h||f.g||f.e)continue;const i=$('#f-'+f.k,el);i.addEventListener('input',()=>{v[f.k]=f.t==='check'?i.checked:f.t==='range'?+i.value:f.t==='num'?clamp(parseInt(i.value)||0,0,999):i.value;if(f.t==='photo'&&i.value==='own'&&!v.photo){$('#f-'+f.k+'-file',el).click();return}change(f.k)});
   if(f.t==='num')$$('button',i.parentNode).forEach(b=>b.onclick=()=>{i.value=clamp((parseInt(i.value)||0)+ +b.dataset.d,0,999);i.dispatchEvent(new Event('input'))});
   if(f.t==='photo'){if(v[f.k]==='own'&&!v.photo)v[f.k]=i.value;const u=$('#f-'+f.k+'-file',el),take=async file=>{if(!file?.type.startsWith('image/'))return say('That file isn’t a picture');try{const url=URL.createObjectURL(file);await image(url);v.photo=url;v[f.k]='own';i.value='own';change(f.k)}catch(e){say(e.message)}};u.onchange=()=>u.files[0]?take(u.files[0]):0;
    document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>{e.preventDefault();take(e.dataTransfer.files[0])});document.addEventListener('paste',e=>{const g=[...e.clipboardData.files].find(q=>q.type.startsWith('image/'));if(g)take(g)})}}}
