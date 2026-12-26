@@ -1,35 +1,41 @@
 {
-  "note": "Everything Jims TV plays, in order. To add a film: copy a line, set id to the name of its mp4 in /training/ and s to its length in seconds. The ads and the clock sort themselves out. small is true when there is also an <id>-discord.mp4 for phones.",
+  "note": "Everything Jims TV plays, in order. To add a film: copy a line, set id to the name of its mp4 in /training/ (or give the whole address in src), s to its length in seconds and d to one line about it, then add a 480x270 posters/<id>.webp and put the id in a JimFlix row. The ads and the clock sort themselves out. small is true when there is also an <id>-discord.mp4 for phones.",
   "films": [
-    {"id": "history", "t": "The history of Jims", "by": "Documentary", "s": 201.5, "small": true},
-    {"id": "client", "t": "The client’s guide to a Jims rescue", "by": "Jims Academy", "s": 62.5, "small": true},
-    {"id": "kevin", "t": "Bomb safety", "by": "Jims Academy", "s": 24.1, "small": true},
-    {"id": "inquiry", "t": "The penguin inquiry", "by": "Jims News", "s": 25.9},
-    {"id": "firstday", "t": "Your first day", "by": "Jims Academy", "s": 25, "small": true},
-    {"id": "mowing", "t": "Safe mowing", "by": "Jims Academy", "s": 24.7, "small": true},
-    {"id": "jimothy", "t": "Meet Jimothy", "by": "Staff introduction", "s": 119.9, "small": true},
-    {"id": "fuel", "t": "Running out of fuel", "by": "Jims Academy", "s": 23, "small": true},
-    {"id": "landing", "t": "Landing", "by": "Jims Academy", "s": 20.6, "small": true},
-    {"id": "airlock", "t": "Airlocks", "by": "Jims Academy", "s": 24.1, "small": true},
-    {"id": "introducing", "t": "Introducing Jims", "by": "Department of Propaganda", "s": 58.8, "small": true},
-    {"id": "penguin", "t": "Penguins", "by": "Jims Academy", "s": 25.5, "small": true},
-    {"id": "medic", "t": "The medic’s guide to a Jims rescue", "by": "Jims Academy", "s": 124.1, "small": true},
-    {"id": "firstaid", "t": "First aid", "by": "Jims Academy", "s": 24, "small": true},
-    {"id": "dying", "t": "Dying at work", "by": "Jims Academy", "s": 27.4, "small": true},
-    {"id": "rescue", "t": "A Jim will rescue you", "by": "Department of Propaganda", "s": 54},
-    {"id": "kettle", "t": "Kettle safety", "by": "Jims Academy", "s": 22, "small": true},
-    {"id": "lights", "t": "Warning lights", "by": "Jims Academy", "s": 22.8, "small": true},
-    {"id": "trousers", "t": "Trouser security", "by": "Jims Academy", "s": 25.3, "small": true}
+    {"id": "history", "t": "The history of Jims", "by": "Documentary", "s": 201.5, "d": "Who we were, what we did, and why the penguin has a button.", "small": true},
+    {"id": "tiers", "t": "Injury tiers", "by": "Jims Academy", "s": 113.5, "d": "Three sizes of broken, and why three is the good one.", "small": true},
+    {"id": "kevin", "t": "Bomb safety", "by": "Jims Academy", "s": 24.1, "d": "Four rules for being near Kevin. He’d rather you weren’t.", "small": true},
+    {"id": "inquiry", "t": "The penguin inquiry", "by": "Jims News", "s": 25.9, "d": "One man, no trousers and seven witnesses who aren’t talking."},
+    {"id": "firstday", "t": "Your first day", "by": "Jims Academy", "s": 25.0, "d": "Your grass, your mower and one button.", "small": true},
+    {"id": "client", "t": "The client’s guide to a Jims rescue", "by": "Jims Academy", "s": 62.5, "d": "Ten steps from a small problem to a professional.", "small": true},
+    {"id": "mowing", "t": "Safe mowing", "by": "Jims Academy", "s": 24.7, "d": "Straight lines, no racing and no mowing at people.", "small": true},
+    {"id": "kringle", "t": "Operation Kringle Strike", "by": "Department of Propaganda", "s": 135.3, "d": "A large man was seen over microTech with a sack. We dealt with it.", "src": "/assets/kringle-strike.mp4"},
+    {"id": "beds", "t": "Medical beds", "by": "Jims Academy", "s": 98.4, "d": "Which bed mends what, and which ships carry one.", "small": true},
+    {"id": "fuel", "t": "Running out of fuel", "by": "Jims Academy", "s": 23.0, "d": "What the round thing on the dashboard is for.", "small": true},
+    {"id": "landing", "t": "Landing", "by": "Jims Academy", "s": 20.6, "d": "It’s the flat bit. Slower than that.", "small": true},
+    {"id": "jimothy", "t": "Meet Jimothy", "by": "Staff introduction", "s": 119.9, "d": "He answers the phones. He’s perfectly safe. He wrote this.", "small": true},
+    {"id": "airlock", "t": "Airlocks", "by": "Jims Academy", "s": 24.1, "d": "There are two doors. That’s on purpose.", "small": true},
+    {"id": "medgun", "t": "The MedGun", "by": "Jims Academy", "s": 269.2, "d": "Five drugs, three modes and one bomb who’s had enough.", "small": true},
+    {"id": "introducing", "t": "Introducing Jims", "by": "Department of Propaganda", "s": 58.8, "d": "A fresh new look, and a number of penguins.", "small": true},
+    {"id": "penguin", "t": "Penguins", "by": "Jims Academy", "s": 25.5, "d": "What to do about the penguin. Mostly nothing.", "small": true},
+    {"id": "medic", "t": "The medic’s guide to a Jims rescue", "by": "Jims Academy", "s": 124.1, "d": "Ten steps for getting the client home, preferably in one piece.", "small": true},
+    {"id": "firstaid", "t": "First aid", "by": "Jims Academy", "s": 24.0, "d": "Which gun to use, and what we should have said first.", "small": true},
+    {"id": "comms", "t": "Communication", "by": "Jims Academy", "s": 247.7, "d": "Finding the client, talking to the client, and who does the talking.", "small": true},
+    {"id": "dying", "t": "Dying at work", "by": "Jims Academy", "s": 27.4, "d": "It’s normal. There’s a form.", "small": true},
+    {"id": "rescue", "t": "A Jim will rescue you", "by": "Department of Propaganda", "s": 54.0, "d": "The one with the explosion."},
+    {"id": "kettle", "t": "Kettle safety", "by": "Jims Academy", "s": 22.0, "d": "Fill it, boil it and don’t ask it any questions.", "small": true},
+    {"id": "teamwork", "t": "Teamwork", "by": "Jims Academy", "s": 258.7, "d": "Who’s in charge, who isn’t, and when to stop talking.", "small": true},
+    {"id": "lights", "t": "Warning lights", "by": "Jims Academy", "s": 22.8, "d": "What each light means, up to and including all of them.", "small": true},
+    {"id": "trousers", "t": "Trouser security", "by": "Jims Academy", "s": 25.3, "d": "Dozens of Jims go out with trousers every year.", "small": true}
   ],
   "ads": [
-    {"id": "ads/trousers", "t": "Stay-Ons trousers", "s": 15.5, "small": true},
-    {"id": "ads/barry", "t": "Barry’s Used Ships", "s": 17.7, "small": true},
-    {"id": "ads/drift", "t": "Drift, the fragrance", "s": 19.1, "small": true},
-    {"id": "ads/doubt", "t": "Reasonable Doubt Insurance", "s": 13.1, "small": true},
-    {"id": "ads/kettle", "t": "The Kettle 9000", "s": 18.4, "small": true},
-    {"id": "ads/lifts", "t": "Stanton Lifts", "s": 18.8, "small": true},
-    {"id": "ads/adopt", "t": "Adopt a bomb", "s": 19.1, "small": true},
-    {"id": "ads/holdmusic", "t": "The Very Best of Hold Music", "s": 15.4, "small": true}
+    {"id": "ads/trousers", "t": "Stay-Ons trousers", "s": 15.5, "small": true, "d": "Tested on fire. The man inside was not."},
+    {"id": "ads/barry", "t": "Barry’s Used Ships", "s": 17.7, "small": true, "d": "Barry’s gone mad. Mind the heater."},
+    {"id": "ads/drift", "t": "Drift, the fragrance", "s": 19.1, "small": true, "d": "For people who said they had enough fuel."},
+    {"id": "ads/doubt", "t": "Reasonable Doubt Insurance", "s": 13.1, "small": true, "d": "Had an accident? Are you sure?"},
+    {"id": "ads/kettle", "t": "The Kettle 9000", "s": 18.4, "small": true, "d": "It remembers who was rude to it."},
+    {"id": "ads/lifts", "t": "Stanton Lifts", "s": 18.8, "small": true, "d": "Up, down and, just the once, sideways."},
+    {"id": "ads/adopt", "t": "Adopt a bomb", "s": 19.1, "small": true, "d": "Three credits a month. He’ll know if you stop."},
+    {"id": "ads/holdmusic", "t": "The Very Best of Hold Music", "s": 15.4, "small": true, "d": "Forty tracks. One of them is different."}
   ],
   "into": [
     {"id": "ads/break-lost", "s": 4.6, "small": true},
@@ -39,5 +45,21 @@
     {"id": "ads/break-regret", "s": 4.7, "small": true},
     {"id": "ads/break-again", "s": 4.0, "small": true}
   ],
-  "penguin": [{"id": "ads/break-penguin", "t": "The penguin has the remote", "s": 5.3, "small": true}]
+  "penguin": [
+    {"id": "ads/break-penguin", "t": "The penguin has the remote", "s": 5.3, "small": true}
+  ],
+  "rows": [
+    ["Top five at Jims today", ["history", "kringle", "jimothy", "medic", "rescue"], "top"],
+    ["Documentaries, news and denials", ["kringle", "introducing", "jimothy", "history", "inquiry", "rescue"]],
+    ["The long ones", ["client", "medic", "tiers", "beds", "medgun", "comms", "teamwork"]],
+    ["Things going wrong in under 30 seconds", ["firstaid", "landing", "trousers", "airlock", "dying", "fuel", "kettle", "lights", "kevin", "mowing", "firstday", "penguin"]],
+    ["The adverts. A limited series in eight parts", ["ads/barry", "ads/kettle", "ads/adopt", "ads/lifts", "ads/drift", "ads/doubt", "ads/trousers", "ads/holdmusic"]]
+  ],
+  "who": {
+    "jim": ["Jim", "Because you’re a Jim", ["firstday", "mowing", "lights", "trousers", "dying", "teamwork"]],
+    "kevin": ["Kevin", "Things that tick", ["kevin", "ads/adopt", "medgun", "comms", "teamwork", "kringle"]],
+    "penguin": ["The penguin", "Starring you", ["penguin", "introducing", "inquiry", "ads/drift", "history", "ads/lifts", "kringle"]],
+    "client": ["A client", "Before you call us", ["client", "fuel", "tiers", "beds", "ads/doubt", "ads/holdmusic"]]
+  },
+  "hero": {"jim": ["history", "teamwork", "kringle", "jimothy", "medic", "introducing", "kevin", "client", "penguin"], "kevin": ["kevin"], "penguin": ["introducing"], "client": ["client"]}
 }
