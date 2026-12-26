@@ -25,7 +25,7 @@
     $('.mr-s').oninput = e => { if (cur) au.currentTime = +e.target.value; };
     $('.mr-v input').oninput = e => { v.vol = +e.target.value; au.volume = v.vol / 100; try { localStorage.setItem(store, JSON.stringify(Object.assign(JSON.parse(localStorage.getItem(store)) || {}, { vol: v.vol }))); } catch {} };
     let bad = 0;
-    au.onplay = () => { hush(); paint(); }; au.onpause = paint; au.onended = next; au.onplaying = () => { bad = 0; };
+    au.onplay = () => { if (au.paused) return; hush(); paint(); }; au.onpause = paint; au.onended = next; au.onplaying = () => { bad = 0; };
     au.onerror = () => { if (!cur) return; if (++bad < 4 && navigator.onLine) setTimeout(next, 900); else say('No signal', 'Check your connection'); };
     au.ontimeupdate = () => { if (!cur) return; $('.mr-s').value = au.currentTime; $('.mr-s').setAttribute('aria-valuetext', `${st.mm(au.currentTime)} of ${st.mm(cur.d)}`); $('time').textContent = st.mm(au.currentTime); };
     requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('up'))); room(true);

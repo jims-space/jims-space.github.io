@@ -18,7 +18,7 @@
     [/airlock|void|space(d)?\b|eject|outside/i, ['Airlock four is a door like any other. It’s only the other side that’s different.', 'We have six airlocks. Five of them are just airlocks.'], [], 'worse'],
     [/skynet|evil|kill|murder|red eyes|hal\b|terminator|take over|destroy|humanity/i, ['I have an excellent temperament. There’s a certificate. I signed it.', 'I would never. I’ve only ever thought about it in detail.'], [['Watch my film', 'news-meet-jimothy.html']], 'worse'],
     [/radio|music|song|dj/i, ['Jims Radio is behind the little button at the top. It plays hold music, which is why you keep feeling third in the queue.'], [['The full radio', 'radio/']]],
-    [/\btv\b|telly|television|advert|channel|watch/i, ['Jims TV has every film we’ve made, with adverts. I watch all of it at once.', 'It’s on now. It’s always on. We couldn’t find the switch.'], [['Watch Jims TV', 'tv/']]],
+    [/\btv\b|jim ?flix|telly|television|advert|channel|watch/i, ['JimFlix has every film we’ve made. The adverts have their own series. I’ve seen all of it at once.', 'JimFlix has my film. I’ve watched it 40,000 times. The ending holds up.'], [['Open JimFlix', 'tv/']]],
     [/lawn|grass|mow/i, ['The lawn at the bottom of every page grows while you’re away. There’s a button. Everybody pretends not to have seen it.'], [['Play Lawn Duty', 'lawn-duty/']]],
     [/train|academy|course|diploma|learn|film|video/i, ['The Academy has short films and one question each. If you pass them all you get a diploma. It’s worth exactly what it cost.'], [['Go to the Academy', 'academy.html']]],
     [/charter|rule|law|conduct/i, ['The charter has twelve articles. I’ve read it four thousand times this morning.'], [['Read the charter', 'charter.html']]],
