@@ -5,6 +5,7 @@
     {"id": "tiers", "t": "Injury tiers", "by": "Jims Academy", "s": 113.5, "d": "Three sizes of broken, and why three is the good one.", "small": true},
     {"id": "kevin", "t": "Bomb safety", "by": "Jims Academy", "s": 24.1, "d": "Four rules for being near Kevin. He’d rather you weren’t.", "small": true},
     {"id": "inquiry", "t": "The penguin inquiry", "by": "Jims News", "s": 25.9, "d": "One man, no trousers and seven witnesses who aren’t talking."},
+    {"id": "thaw", "t": "Thaw & Order: Special Trousers Unit", "by": "Department of Propaganda", "s": 180.8, "d": "One penguin, one pair of trousers and a jury of his friends.", "small": true},
     {"id": "firstday", "t": "Your first day", "by": "Jims Academy", "s": 25.0, "d": "Your grass, your mower and one button.", "small": true},
     {"id": "client", "t": "The client’s guide to a Jims rescue", "by": "Jims Academy", "s": 62.5, "d": "Ten steps from a small problem to a professional.", "small": true},
     {"id": "mowing", "t": "Safe mowing", "by": "Jims Academy", "s": 24.7, "d": "Straight lines, no racing and no mowing at people.", "small": true},
@@ -49,17 +50,17 @@
     {"id": "ads/break-penguin", "t": "The penguin has the remote", "s": 5.3, "small": true}
   ],
   "rows": [
-    ["Top five at Jims today", ["history", "kringle", "jimothy", "medic", "rescue"], "top"],
-    ["Documentaries, news and denials", ["kringle", "introducing", "jimothy", "history", "inquiry", "rescue"]],
+    ["Top five at Jims today", ["history", "thaw", "kringle", "jimothy", "medic"], "top"],
+    ["Documentaries, news and denials", ["thaw", "kringle", "introducing", "jimothy", "history", "inquiry", "rescue"]],
     ["The long ones", ["client", "medic", "tiers", "beds", "medgun", "comms", "teamwork"]],
     ["Things going wrong in under 30 seconds", ["firstaid", "landing", "trousers", "airlock", "dying", "fuel", "kettle", "lights", "kevin", "mowing", "firstday", "penguin"]],
     ["The adverts. A limited series in eight parts", ["ads/barry", "ads/kettle", "ads/adopt", "ads/lifts", "ads/drift", "ads/doubt", "ads/trousers", "ads/holdmusic"]]
   ],
   "who": {
     "jim": ["Jim", "Because you’re a Jim", ["firstday", "mowing", "lights", "trousers", "dying", "teamwork"]],
-    "kevin": ["Kevin", "Things that tick", ["kevin", "ads/adopt", "medgun", "comms", "teamwork", "kringle"]],
-    "penguin": ["The penguin", "Starring you", ["penguin", "introducing", "inquiry", "ads/drift", "history", "ads/lifts", "kringle"]],
+    "kevin": ["Kevin", "Things that tick", ["kevin", "ads/adopt", "thaw", "medgun", "comms", "teamwork", "kringle"]],
+    "penguin": ["The penguin", "Starring you", ["penguin", "thaw", "introducing", "inquiry", "ads/drift", "history", "ads/lifts", "kringle"]],
     "client": ["A client", "Before you call us", ["client", "fuel", "tiers", "beds", "ads/doubt", "ads/holdmusic"]]
   },
-  "hero": {"jim": ["history", "teamwork", "kringle", "jimothy", "medic", "introducing", "kevin", "client", "penguin"], "kevin": ["kevin"], "penguin": ["introducing"], "client": ["client"]}
+  "hero": {"jim": ["history", "thaw", "teamwork", "kringle", "jimothy", "medic", "introducing", "kevin", "client", "penguin"], "kevin": ["kevin"], "penguin": ["introducing", "thaw"], "client": ["client"]}
 }
