@@ -9,6 +9,7 @@ const store = (() => { try { return JSON.parse(localStorage.jimsTV) || {}; } cat
 const keep = () => { try { localStorage.jimsTV = JSON.stringify({ vol: store.vol, mute: store.mute, who: store.who, spot: store.spot }); } catch {} };
 let S, list = [], at = 0, from = 0, nags = 0, inARow = 0, asking = false, broken = 0, ident = 0, pushed = false, sound;
 const it = () => ALL[list[at]], isAd = () => it().id.startsWith('ads/');
+const lock = () => { document.documentElement.style.overflow = player.open || $('#series').open ? 'hidden' : ''; };
 
 /* ---- playing ---- */
 // Big copies on big screens, small ones on phones and slow lines
@@ -25,16 +26,16 @@ const start = () => v.play().catch(e => { if (e.name === 'NotAllowedError' && pl
 function hold(words, button) { const h = $('#held'); h.hidden = button == null; h.replaceChildren(...words ? [words] : [], ...button ? [el('span', '', button)] : []); if (button) { $('#go').hidden = true; h.focus(); } }
 function watch(ids, i, t = 0, linked) {
   list = ids; inARow = 0; broken = 0; const id = ids[i];
-  if (!player.open) { if (!linked) { history.pushState({ film: 1 }, '', '#' + id); pushed = true; } player.showModal(); document.documentElement.style.overflow = 'hidden'; $('#play').focus(); }
+  if (!player.open) { if (!linked) { history.pushState({ film: 1 }, '', '#' + id); pushed = true; } player.showModal(); lock(); $('#play').focus(); }
   if (!calm && !linked) roll(); play(i, t); wake();
 }
 const shut = () => { if (pushed) history.back(); else { history.replaceState(null, '', location.pathname); player.close(); } };
 player.addEventListener('close', () => {
-  endIdent(); pushed = false; if (document.fullscreenElement) document.exitFullscreen(); v.pause(); v.removeAttribute('src'); v.load(); document.documentElement.style.overflow = ''; carry();
+  endIdent(); pushed = false; if (document.fullscreenElement) document.exitFullscreen(); v.pause(); v.removeAttribute('src'); v.load(); lock(); carry();
   if (ALL[location.hash.slice(1)]) history.replaceState(null, '', location.pathname);
 });
 player.addEventListener('cancel', e => { e.preventDefault(); shut(); });
-const linked = () => { const id = decodeURIComponent(location.hash.slice(1)); if (!ALL[id]) return player.open && player.close(); const row = S.rows.map(r => r[1]).find(r => r.includes(id)) || [id]; watch(row, row.indexOf(id), 0, true); };
+const linked = () => { const id = decodeURIComponent(location.hash.slice(1)); if (saga(id)) { if (player.open) player.close(); return open(saga(id)); } if (sheet.open) sheet.close(); if (!ALL[id]) return player.open && player.close(); const row = home(id) ? episodes(home(id), id) : S.rows.map(r => r[1]).find(r => r.includes(id)) || [id]; watch(row, row.indexOf(id), 0, true); };
 addEventListener('popstate', linked);
 
 // the name of the place, over the top while the film loads underneath
@@ -110,9 +111,12 @@ function controls() {
 
 /* ---- the shelves ---- */
 const logo = e => { [...'JIMFLIX'].forEach((c, i) => { const l = el('i', '', c); l.style.transform = `scaleY(${1 + Math.abs(i - 3) ** 1.6 * .036})`; e.append(l); }); };
+function card(id, title, side, about, act) {
+  const b = el('button', 'tile'), s = el('span'), img = el('img'); img.src = poster(id); img.alt = ''; img.loading = 'lazy'; img.width = 480; img.height = 270;
+  s.append(el('b', '', title), el('em', '', side)); b.append(img, s); b.title = about; b.onclick = act; return b;
+}
 function tile(ids, i, t) {
-  const f = ALL[ids[i]], b = el('button', 'tile'), s = el('span'), img = el('img'); img.src = poster(f.id); img.alt = ''; img.loading = 'lazy'; img.width = 480; img.height = 270;
-  s.append(el('b', '', f.t), el('em', '', mm(t ? f.s - t : f.s))); b.append(img, s); b.title = f.d; b.onclick = () => watch(ids, i, t);
+  const f = ALL[ids[i]], b = card(f.id, f.t, mm(t ? f.s - t : f.s), f.d, () => watch(ids, i, t));
   if (t) { const u = el('u'); u.style.width = `${t / f.s * 100}%`; b.append(u); } return b;
 }
 function shelf(title, ids, kind) {
@@ -123,13 +127,42 @@ function shelf(title, ids, kind) {
   strip.addEventListener('scroll', edge, { passive: true }); new ResizeObserver(edge).observe(strip); return box;
 }
 const carry = () => { const ids = Object.keys(spots()).filter(id => ALL[id]).reverse().slice(0, 6); $('#carry').replaceChildren(...ids.length ? [shelf('Carry on watching', ids, 'on')] : []); };
-const shelves = () => $('#rows').replaceChildren(shelf(...S.who[store.who].slice(1)), ...S.rows.map(r => shelf(...r)));
+const shelves = () => $('#rows').replaceChildren(serials(), shelf(...S.who[store.who].slice(1)), ...S.rows.map(r => shelf(...r)));
+
+/* ---- series ---- */
+const saga = id => S.series.find(s => s.id === id), home = id => S.series.find(s => (s.eps || []).some(e => e[0] === id) || s.trailer === id);
+const films = s => [...(s.eps || []).map(e => e[0]), ...s.trailer ? [s.trailer] : []].filter(id => ALL[id]);
+const face = s => s.pic || (s.eps?.length ? s.eps.at(-1)[0] : s.trailer);
+const count = s => { const n = (s.eps || []).length; return n ? `${n} episode${n > 1 ? 's' : ''}` : 'Trailer'; };
+function serials() {
+  const box = shelf('Series', []), strip = box.querySelector('.strip');
+  for (const s of S.series.filter(s => films(s).length)) strip.append(card(face(s), s.t, count(s), s.d, () => open(s)));
+  return box;
+}
+// after the last episode it carries on with whatever's at the top of the page
+const episodes = (s, id) => { const own = id === s.trailer ? [id] : films(s).filter(x => x !== s.trailer); return [...own, ...S.hero.jim.filter(x => !films(s).includes(x))]; };
+const sheet = $('#series');
+function open(s) {
+  const ids = films(s), started = (s.eps || []).length, list = $('#eps'); $('#sname').textContent = s.t; $('#sline').textContent = s.d; $('#scount').textContent = started ? count(s) : 'Hasn’t started yet'; $('#soon').textContent = s.soon || (started ? 'More to come.' : 'Episodes to come.');
+  const img = sheet.querySelector('img'), f = face(s); img.onerror = () => { img.onerror = null; img.src = poster(f); }; img.src = poster(f, true); sheet.style.setProperty('--at', ALL[f].at || '50% 30%');
+  const go = id => { sheet.close(); const l = episodes(s, id); watch(l, l.indexOf(id)); };
+  $('#splay span').textContent = started ? 'Play' : 'Play the trailer'; $('#splay').onclick = () => go(ids[0]);
+  list.replaceChildren(...ids.map((id, i) => {
+    const li = el('li'), b = el('button'), pic = el('img'), words = el('span'), trailer = id === s.trailer; pic.src = poster(id); pic.alt = ''; pic.width = 480; pic.height = 270; pic.loading = 'lazy';
+    words.append(el('b', '', trailer ? 'Trailer' : s.eps[i][1]), el('span', '', ALL[id].d)); b.append(el('i', '', trailer ? '' : i + 1), pic, words, el('em', '', mm(ALL[id].s))); b.onclick = () => go(id); li.append(b); return li;
+  }));
+  if (!sheet.open) { sheet.showModal(); lock(); } sheet.scrollTop = 0; history.replaceState(null, '', '#' + s.id);
+}
+sheet.addEventListener('close', () => { lock(); if (saga(location.hash.slice(1))) history.replaceState(null, '', location.pathname); });
+sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); }); $('#sshut').onclick = () => sheet.close();
+
 let bill = 0;
 function hero() {
   const order = [...new Set([...S.hero[store.who], ...S.hero.jim])], f = ALL[order[bill % order.length]], h = $('#hero');
   h.querySelector('img').src = poster(f.id, true); h.style.setProperty('--at', f.at || '50% 30%'); h.querySelector('h2').textContent = f.t; h.querySelector('.blurb').textContent = f.d;
   h.querySelector('.meta').replaceChildren(el('b', '', { kevin: '100% tick', penguin: '1 fish out of 1' }[store.who] || '100% Jim'), el('span', '', mm(f.s)), el('span', '', 'PG, penguin guidance'));
   $('#hplay').onclick = () => watch(order, order.indexOf(f.id));
+  const s = home(f.id); $('#heps').hidden = !s; $('#heps').onclick = () => open(s);
 }
 const FACE = { jim: ['landing', '0% 3%', 400], kevin: ['kevin', '80% 32%', 330], penguin: ['history', '33% 42%', 420], client: ['ad-holdmusic', '93% 22%', 500] };
 function profiles() {
@@ -145,5 +178,5 @@ try {
   store.vol ??= 80; store.mute ??= false; if (!S.who[store.who]) store.who = 'jim';
   for (const f of [...S.films, ...S.ads]) ALL[f.id] = { ...f };
   controls(); profiles(); hero(); carry(); shelves(); $('#other').onclick = () => { bill++; hero(); };
-  if (ALL[decodeURIComponent(location.hash.slice(1))]) linked();
+  const id = decodeURIComponent(location.hash.slice(1)); if (ALL[id] || saga(id)) linked();
 } catch { $('.bill h2').textContent = 'Nothing’s on'; $('.blurb').textContent = 'The films wouldn’t load. Try the page again.'; $('.acts').hidden = true; }

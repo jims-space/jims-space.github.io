@@ -1,5 +1,5 @@
 {
-  "note": "Everything on JimFlix. To add a film: copy a line in films, set id to the name of its mp4 in /training/ (or give the whole address in src), s to its length in seconds and d to one line about it, then add a 480x270 posters/<id>.webp and put the id in at least one of the rows. For the big picture at the top, add a 1280x720 posters/<id>-big.webp and put the id in hero; the first one listed is what people see first; at says which bit of that picture phones should keep. small is true when there is also an <id>-discord.mp4 for phones. Anything can be linked to as /tv/#<id>.",
+  "note": "Everything on JimFlix. To add a film: copy a line in films, set id to the name of its mp4 in /training/ (or give the whole address in src), s to its length in seconds and d to one line about it, then add a 480x270 posters/<id>.webp and put the id in at least one of the rows. For the big picture at the top, add a 1280x720 posters/<id>-big.webp and put the id in hero; the first one listed is what people see first; at says which bit of that picture phones should keep. small is true when there is also an <id>-discord.mp4 for phones. Anything can be linked to as /tv/#<id>. A series has an id of its own, a name t, a line d, and eps, a list of [film id, episode name] in order. A series that has not started has no eps and a trailer, which is a film id. Films in eps or trailer are ordinary lines in films. pic is the film whose picture it uses, if not the newest episode or the trailer, and soon is the line under the list.",
   "films": [
     {"id": "history", "t": "The history of Jims", "by": "Documentary", "s": 201.5, "d": "Who we were, what we did, and why the penguin has a button.", "small": true},
     {"id": "tiers", "t": "Injury tiers", "by": "Jims Academy", "s": 113.5, "d": "Three sizes of broken, and why three is the good one.", "small": true},
@@ -37,6 +37,10 @@
     {"id": "ads/lifts", "t": "Stanton Lifts", "s": 18.8, "small": true, "d": "Up, down and, just the once, sideways."},
     {"id": "ads/adopt", "t": "Adopt a bomb", "s": 19.1, "small": true, "d": "Three credits a month. He’ll know if you stop."},
     {"id": "ads/holdmusic", "t": "The Very Best of Hold Music", "s": 15.4, "small": true, "d": "Forty tracks. One of them is different."}
+  ],
+  "series": [
+    {"id": "thaw-and-order", "t": "Thaw & Order", "d": "In space, the people are represented by two separate but equally confused groups. These are their trousers.", "eps": [["thaw", "Special Trousers Unit"]], "pic": "thaw", "soon": "Episode 2 is with the jury. The jury is penguins."},
+    {"id": "training-academy", "t": "Jims Training Academy", "d": "Five parts on keeping people alive, made by people who mostly did.", "eps": [["tiers", "Injury tiers"], ["beds", "Medical beds"], ["medgun", "The MedGun"], ["comms", "Communication"], ["teamwork", "Teamwork"]], "pic": "teamwork", "soon": "That’s all of it. There may be a test."}
   ],
   "rows": [
     ["Top five at Jims today", ["history", "thaw", "kringle", "jimothy", "medic"], "top"],
