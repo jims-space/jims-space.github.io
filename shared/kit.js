@@ -13,7 +13,7 @@ let fonts;
 export const ready=()=>fonts??=Promise.all([['JH','saira','125%','400 700'],['JP','plex','100%','100 700']].map(async([n,f,s,w])=>{const o=new FontFace(n,`url(${new URL(f+'.woff2',import.meta.url)})`,{weight:w,stretch:s});await o.load();document.fonts.add(o)}));
 const cache=new Map();
 export function image(src){if(!cache.has(src))cache.set(src,new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('That picture wouldn’t open'));i.src=src}));return cache.get(src)}
-export const picUrl=k=>`/jims-site/assets/${k}-l.webp`;
+export const picUrl=k=>`/assets/${k}-l.webp`;
 export const icon=k=>image('data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">${ICONS[k]}</svg>`));
 /* ---- canvas ---- */
 export class Pen{

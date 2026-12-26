@@ -1,0 +1,43 @@
+{
+  "note": "Everything Jims TV plays, in order. To add a film: copy a line, set id to the name of its mp4 in /training/ and s to its length in seconds. The ads and the clock sort themselves out. small is true when there is also an <id>-discord.mp4 for phones.",
+  "films": [
+    {"id": "history", "t": "The history of Jims", "by": "Documentary", "s": 201.5, "small": true},
+    {"id": "client", "t": "The client’s guide to a Jims rescue", "by": "Jims Academy", "s": 62.5, "small": true},
+    {"id": "kevin", "t": "Bomb safety", "by": "Jims Academy", "s": 24.1, "small": true},
+    {"id": "inquiry", "t": "The penguin inquiry", "by": "Jims News", "s": 25.9},
+    {"id": "firstday", "t": "Your first day", "by": "Jims Academy", "s": 25, "small": true},
+    {"id": "mowing", "t": "Safe mowing", "by": "Jims Academy", "s": 24.7, "small": true},
+    {"id": "jimothy", "t": "Meet Jimothy", "by": "Staff introduction", "s": 119.9, "small": true},
+    {"id": "fuel", "t": "Running out of fuel", "by": "Jims Academy", "s": 23, "small": true},
+    {"id": "landing", "t": "Landing", "by": "Jims Academy", "s": 20.6, "small": true},
+    {"id": "airlock", "t": "Airlocks", "by": "Jims Academy", "s": 24.1, "small": true},
+    {"id": "introducing", "t": "Introducing Jims", "by": "Department of Propaganda", "s": 58.8, "small": true},
+    {"id": "penguin", "t": "Penguins", "by": "Jims Academy", "s": 25.5, "small": true},
+    {"id": "medic", "t": "The medic’s guide to a Jims rescue", "by": "Jims Academy", "s": 124.1, "small": true},
+    {"id": "firstaid", "t": "First aid", "by": "Jims Academy", "s": 24, "small": true},
+    {"id": "dying", "t": "Dying at work", "by": "Jims Academy", "s": 27.4, "small": true},
+    {"id": "rescue", "t": "A Jim will rescue you", "by": "Department of Propaganda", "s": 54},
+    {"id": "kettle", "t": "Kettle safety", "by": "Jims Academy", "s": 22, "small": true},
+    {"id": "lights", "t": "Warning lights", "by": "Jims Academy", "s": 22.8, "small": true},
+    {"id": "trousers", "t": "Trouser security", "by": "Jims Academy", "s": 25.3, "small": true}
+  ],
+  "ads": [
+    {"id": "ads/trousers", "t": "Stay-Ons trousers", "s": 15.5, "small": true},
+    {"id": "ads/barry", "t": "Barry’s Used Ships", "s": 17.7, "small": true},
+    {"id": "ads/drift", "t": "Drift, the fragrance", "s": 19.1, "small": true},
+    {"id": "ads/doubt", "t": "Reasonable Doubt Insurance", "s": 13.1, "small": true},
+    {"id": "ads/kettle", "t": "The Kettle 9000", "s": 18.4, "small": true},
+    {"id": "ads/lifts", "t": "Stanton Lifts", "s": 18.8, "small": true},
+    {"id": "ads/adopt", "t": "Adopt a bomb", "s": 19.1, "small": true},
+    {"id": "ads/holdmusic", "t": "The Very Best of Hold Music", "s": 15.4, "small": true}
+  ],
+  "into": [
+    {"id": "ads/break-lost", "s": 4.6, "small": true},
+    {"id": "ads/break-ident", "s": 7.0, "small": true}
+  ],
+  "outof": [
+    {"id": "ads/break-regret", "s": 4.7, "small": true},
+    {"id": "ads/break-again", "s": 4.0, "small": true}
+  ],
+  "penguin": [{"id": "ads/break-penguin", "t": "The penguin has the remote", "s": 5.3, "small": true}]
+}
