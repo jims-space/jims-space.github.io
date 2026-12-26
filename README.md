@@ -4,9 +4,9 @@ Shared files for the Jims sites, and forwarding pages for old addresses.
 
 | Site | Repo | What's there |
 |---|---|---|
-| [Website](https://jims-space.github.io/jims-site/) | [jims-site](https://github.com/jims-space/jims-site) | The public site, the academy and the crew room: handbook, quiz, radio, Lawn Duty and hangar |
-| [Brand kit](https://jims-space.github.io/brand-kit/) | [brand-kit](https://github.com/jims-space/brand-kit) | Downloads, and the makers: stationery, posters, medals, Employee of the Month, briefings, reports and overlays |
-| [Video maker](https://jims-space.github.io/video-maker/) | [video-maker](https://github.com/jims-space/video-maker) | Intros, outros and bulletins |
+| [Website](https://jims.space/jims-site/) | [jims-site](https://github.com/jims-space/jims-site) | The public site, the academy and the crew room: handbook, quiz, radio, Lawn Duty and hangar |
+| [Brand kit](https://jims.space/brand-kit/) | [brand-kit](https://github.com/jims-space/brand-kit) | Downloads, and the makers: stationery, posters, medals, Employee of the Month, briefings, reports and overlays |
+| [Video maker](https://jims.space/video-maker/) | [video-maker](https://github.com/jims-space/video-maker) | Intros, outros and bulletins |
 
 | Folder here | What it holds |
 |---|---|
