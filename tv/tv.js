@@ -14,8 +14,9 @@ const lock = () => { document.documentElement.style.overflow = player.open || $(
 /* ---- playing ---- */
 // Big copies on big screens, small ones on phones and slow lines
 function url(f) {
-  if (f.src) return f.src; const net = navigator.connection || {}, wide = stage.clientWidth * Math.min(devicePixelRatio || 1, 2);
-  return BASE + f.id + (f.small && !f.big && (wide < 1100 || net.saveData || /2g|3g/.test(net.effectiveType || '')) ? '-discord' : '') + '.mp4';
+  const whole = f.src || `${BASE}${f.id}.mp4`, net = navigator.connection || {}, wide = stage.clientWidth * Math.min(devicePixelRatio || 1, 2);
+  const little = wide < 1100 || net.saveData || /2g|3g/.test(net.effectiveType || '');
+  return f.small && little !== !!f.swap ? whole.replace(/\.mp4$/, '-discord.mp4') : whole;
 }
 function play(i, t = 0) {
   at = (i + list.length) % list.length; from = t; nags = 0; asking = false; hold();
@@ -64,7 +65,10 @@ v.addEventListener('timeupdate', () => { tick(); spot(); });
 v.addEventListener('ended', () => { forget(it().id); if (++inARow >= 5) { asking = true; hold('Are you still watching, Jim?', 'Apparently'); wake(); } else play(at + 1); });
 v.addEventListener('error', () => {
   if (!player.open || !v.getAttribute('src')) return; const f = it();
-  if (f.small && !broken) { broken = 1; f.big = !f.big; return play(at, v.currentTime || from); }
+  if (f.small && !broken) {
+    broken = 1; f.swap = !f.swap; // try the other copy
+    return play(at, v.currentTime || from);
+  }
   stage.classList.remove('waiting'); hold('The penguin is standing on the cable', 'Try again'); wake();
 });
 for (const e of ['play', 'pause']) v.addEventListener(e, () => { if (player.open) { paint(); wake(); } });
