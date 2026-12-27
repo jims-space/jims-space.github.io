@@ -8,6 +8,7 @@
     {"id": "inquiry", "yt": "iM4udPbTKrA", "t": "The penguin inquiry", "by": "Jims News", "s": 25.9, "d": "One man, no trousers and seven witnesses who aren’t talking."},
     {"id": "pits-trailer", "yt": "-WrR_zDUv08", "at": "88% 30%", "t": "The Pits: the trailer", "by": "Department of Propaganda", "s": 130.6, "d": "A tired doctor, a penguin on his first day, and a patient who is ticking.", "small": true},
     {"id": "floundation-trailer", "yt": "ZorZcXi4lsw", "at": "68% 30%", "t": "Floundation: the trailer", "by": "Department of Propaganda", "s": 127.6, "d": "The Empire falls on Thursday. Bring a kettle.", "small": true},
+    {"id": "jimgate-trailer", "src": "/films/jimgate-trailer.mp4", "at": "78% 30%", "t": "JimGate JG-\u20601: the trailer", "by": "Department of Propaganda", "s": 153.3, "d": "One gate. One team. One sock.", "small": true},
     {"id": "thaw", "yt": "Ncd_TeXhNAI", "at": "88% 30%", "t": "Thaw & Order: Special Trousers Unit", "by": "Department of Propaganda", "s": 180.8, "d": "One penguin, one pair of trousers and a jury of his friends.", "small": true},
     {"id": "firstday", "yt": "jvt9Gn5At3I", "t": "Your first day", "by": "Jims Academy", "s": 25.0, "d": "Your grass, your mower and one button.", "small": true},
     {"id": "client", "yt": "AccEMEe0RIQ", "t": "The client’s guide to a Jims rescue", "by": "Jims Academy", "s": 62.5, "d": "Ten steps from a small problem to a professional.", "small": true},
@@ -45,6 +46,7 @@
     {"id": "thaw-and-order", "t": "Thaw & Order", "d": "In space, the people are represented by two separate but equally confused groups. These are their trousers.", "eps": [["thaw", "Special Trousers Unit"]], "pic": "thaw", "soon": "Episode 2 is with the jury. The jury is penguins."},
     {"id": "the-pits", "t": "The Pits", "d": "One hospital, one shift and fifteen hours of it. Nobody has had lunch.", "trailer": "pits-trailer", "soon": "Episode 1 is in the waiting room. The wait is fourteen hours."},
     {"id": "floundation", "t": "Floundation", "d": "Three clones of one Jim have ruled the galaxy for 400 years. A professor with a ladder says it ends on Thursday.", "trailer": "floundation-trailer", "soon": "Coming Thursday. He didn’t say which one."},
+    {"id": "jimgate", "t": "JimGate JG-\u20601", "d": "Four Jims step through an ancient ring to other worlds. The Vanduul are on the other side, and they want the other sock.", "trailer": "jimgate-trailer", "soon": "Episode 1 is behind the machine. Everything is."},
     {"id": "training-academy", "t": "Jims Training Academy", "d": "Five parts on keeping people alive, made by people who mostly did.", "eps": [["tiers", "Injury tiers"], ["beds", "Medical beds"], ["medgun", "The MedGun"], ["comms", "Communication"], ["teamwork", "Teamwork"]], "pic": "teamwork", "soon": "That’s all of it. There may be a test."}
   ],
   "rows": [
@@ -61,7 +63,7 @@
     "client": ["A client", "Before you call us", ["client", "fuel", "tiers", "beds", "ads/doubt", "ads/holdmusic"]]
   },
   "hero": {
-    "jim": ["thaw", "pits-trailer", "floundation-trailer", "history", "teamwork", "kringle", "jimothy", "medic", "introducing", "kevin", "client", "penguin"],
+    "jim": ["thaw", "jimgate-trailer", "pits-trailer", "floundation-trailer", "history", "teamwork", "kringle", "jimothy", "medic", "introducing", "kevin", "client", "penguin"],
     "kevin": ["kevin"],
     "penguin": ["introducing", "thaw"],
     "client": ["client"]
