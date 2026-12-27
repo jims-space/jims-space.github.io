@@ -43,9 +43,10 @@ addEventListener('popstate', linked);
 
 // Films play from YouTube's no-cookie player, with our buttons instead of its own. Its rules say nothing of ours may
 // cover the picture, so the buttons sit under it. If YouTube won't play, our own copy does.
-// Every film warms up behind its poster first: silent, stopped on its first frame, until a few seconds are in. Without
-// that, the sound starts before the picture. (Pausing any sooner, while it says it's buffering, makes YouTube give up.)
-const tube = { on: false, off: false, ready: false, p: null, state: -1, slow: 0, tick: 0, prep: 0, seen: 0, wait: 0 };
+// Its rules also say nothing plays before the player is on show, so a film is only cued behind its poster. Then, in view,
+// it starts silent, stops on its first frame until a few seconds are in, and goes. Without that, the sound starts before
+// the picture. (Pausing any sooner, while it says it's buffering, makes YouTube give up.)
+const tube = { on: false, off: false, ready: false, p: null, state: -1, slow: 0, tick: 0, prep: 0, seen: 0, cued: false, warm: false, wait: 0 };
 const now = () => tube.on ? (tube.ready && tube.id === it().yt && tube.p.getCurrentTime?.()) || 0 : v.currentTime, running = () => tube.on ? tube.state === 1 : !v.paused;
 // always laid out at full size: YouTube starts badly in a box that isn't there yet
 const show = () => { const box = $('#tube'); box.hidden = !tube.on; box.style.visibility = $('#held').hidden ? '' : 'hidden'; };
@@ -71,20 +72,25 @@ function tubeLoad() {
 }
 function tubeStart() {
   if (!tube.ready || !player.open || !$('#held').hidden) return; const f = it(); show();
-  if (tube.id === f.yt) { if (!tube.prep) tube.p.playVideo(); return; }
-  tube.id = f.yt; tube.prep = Date.now(); tube.seen = 0; clearInterval(tube.wait); tube.wait = setInterval(tubeGo, 100); tube.p.mute(); tube.p.loadVideoById({ videoId: f.yt, startSeconds: from || 0 });
+  if (tube.id === f.yt) { if (!tube.prep) tube.p.playVideo(); else if (tube.cued) warm(); return; }
+  tube.id = f.yt; tube.prep = Date.now(); tube.seen = 0; tube.cued = tube.warm = false; clearInterval(tube.wait); tube.wait = setInterval(tubeGo, 100); tube.p.cueVideoById({ videoId: f.yt, startSeconds: from || 0 });
 }
 const level = () => { if (!tube.ready) return; tube.p.setVolume(store.vol); store.mute ? tube.p.mute() : tube.p.unMute(); try { tube.p.unloadModule('captions'); } catch {} }; // the films have their own subtitles
+function warm() { if (ident || tube.warm) return; tube.warm = true; tube.prep = Date.now(); tube.p.mute(); tube.p.playVideo(); }
 // off it goes, once there's enough of it (or it has had long enough)
 function tubeGo() {
-  if (!tube.seen) { if (Date.now() - tube.prep > 10000) swap(); return; }
+  if (!tube.seen) { if (Date.now() - tube.prep > (tube.warm ? 20000 : 10000)) swap(); return; }
   if (ident || !$('#held').hidden) return; const long = tube.p.getDuration() || 0, got = long * (tube.p.getVideoLoadedFraction() || 0);
   if (got < Math.min(long - .5, from + 4) && Date.now() - tube.seen < 3000) return;
   uncover(); level(); tube.p.playVideo();
 }
 function tubeState({ data }) {
   if (!tube.on || tube.id !== it().yt) return; const was = tube.state; tube.state = data; clearTimeout(tube.slow);
-  if (tube.prep) { if (data === 1) { tube.p.pauseVideo(); if (!tube.seen) { tube.seen = Date.now(); tube.p.seekTo(from || 0, true); } } return; }
+  if (tube.prep) {
+    if (data === 5) { tube.cued = true; $('#tube').classList.remove('prep'); warm(); }
+    if (data === 1) { tube.p.pauseVideo(); if (!tube.seen) { tube.seen = Date.now(); tube.p.seekTo(from || 0, true); } }
+    return;
+  }
   if (data === 3) tube.slow = setTimeout(() => { if (tube.on && tube.state === 3) swap(); }, 10000); // stuck
   if (data === 1) { if (ident || !$('#held').hidden) return tube.p.pauseVideo(); broken = 0; if (was !== 1) $('#tube').dispatchEvent(new Event('play')); } // the radio listens for that and hushes
   if (data === 0 && was !== 0) return ended(); paint();
