@@ -18,11 +18,12 @@ function url(f) {
   const little = wide < 1100 || net.saveData || /2g|3g/.test(net.effectiveType || '');
   return f.small && little !== !!f.swap ? whole.replace(/\.mp4$/, '-discord.mp4') : whole;
 }
+const backdrop = f => stage.style.setProperty('--pic', `url("${new URL(poster(f.id), location.href)}")`); // blurred, either side of the film
 function play(i, t = 0) {
   at = (i + list.length) % list.length; from = t; nags = 0; asking = false; hold();
   const f = it(); if (f.yt && !tube.off && !f.own) return tubePlay();
   tubeOff(); if (f.backup === false) return fail();
-  v.src = url(it()); v.volume = store.vol / 100; v.muted = store.mute; stage.classList.add('waiting');
+  backdrop(f); v.poster = poster(f.id, Object.values(S.hero).flat().includes(f.id)); v.src = url(f); v.volume = store.vol / 100; v.muted = store.mute; stage.classList.add('waiting');
   history.replaceState(history.state, '', '#' + it().id); paint(); start();
 }
 const start = () => tube.on ? tubeStart() : v.play().catch(e => { if (e.name === 'NotAllowedError' && player.open) hold('', 'Play'); });
@@ -41,7 +42,7 @@ player.addEventListener('cancel', e => { e.preventDefault(); shut(); });
 const linked = () => { const id = decodeURIComponent(location.hash.slice(1)); if (saga(id)) { if (player.open) player.close(); return open(saga(id)); } if (sheet.open) sheet.close(); if (!ALL[id]) return player.open && player.close(); const row = home(id) ? episodes(home(id), id) : S.rows.map(r => r[1]).find(r => r.includes(id)) || [id]; watch(row, row.indexOf(id), 0, true); };
 addEventListener('popstate', linked);
 
-// Films play from YouTube's no-cookie player, with our buttons instead of its own. Its rules say nothing of ours may
+// Off unless schedule.json says "youtube": true. Films then play from YouTube's no-cookie player, with our buttons instead of its own. Its rules say nothing of ours may
 // cover the picture, so the buttons sit under it. If YouTube won't play, our own copy does.
 // Its rules also say nothing plays before the player is on show, so a film is only cued behind its poster. Then, in view,
 // it starts silent, stops on its first frame until a few seconds are in, and goes. Without that, the sound starts before
@@ -53,7 +54,7 @@ const show = () => { const box = $('#tube'); box.hidden = !tube.on; box.style.vi
 const curtain = el('div', 'curtain'); curtain.append(el('img'), el('i')); curtain.firstChild.alt = ''; $('#tube').append(curtain);
 function cover() {
   const f = it(), img = curtain.firstChild, big = Object.values(S.hero).flat().includes(f.id);
-  img.classList.toggle('soft', !big); img.src = poster(f.id, big); stage.style.setProperty('--pic', `url("${new URL(poster(f.id), location.href)}")`); $('#tube').classList.add('prep');
+  img.classList.toggle('soft', !big); img.src = poster(f.id, big); backdrop(f); $('#tube').classList.add('prep');
 }
 function uncover() { clearInterval(tube.wait); tube.prep = 0; $('#tube').classList.remove('prep'); }
 function tubePlay() {
@@ -143,7 +144,7 @@ function paint() {
 }
 const NAG = ['Skip ad', 'No', 'Ask nicely', 'Nearly', 'Fine. Skip'];
 function tick() {
-  const d = (!tube.on && v.duration) || it().s, t = now(); if (document.activeElement !== $('#seek') || !dragging) $('#seek').value = t / d * 1000; $('#seek').setAttribute('aria-valuetext', `${mm(t)} of ${mm(d)}`); $('#time').textContent = `${mm(t)} / ${mm(d)}`;
+  const d = (!tube.on && v.duration) || it().s, t = now(); if (document.activeElement !== $('#seek') || !dragging) $('#seek').value = t / d * 1000; lawn.style.setProperty('--cut', $('#seek').value / 1000); $('#seek').setAttribute('aria-valuetext', `${mm(t)} of ${mm(d)}`); $('#time').textContent = `${mm(t)} / ${mm(d)}`;
   // adverts can be skipped, eventually. Films say what's next
   const go = $('#go'), next = !isAd() && d - t < 9 && t > 5, words = isAd() ? NAG[nags] : `Next: ${ALL[list[(at + 1) % list.length]].t}`; go.hidden = !(isAd() || next) || !$('#held').hidden; if (go.textContent !== words) go.textContent = words;
 }
@@ -158,6 +159,8 @@ const loud = n => { store.vol = n; store.mute = !n; if (tube.on) level(); v.volu
 const mute = () => { store.mute = !store.mute; if (!store.mute && !store.vol) store.vol = 60; if (tube.on) level(); v.volume = store.vol / 100; v.muted = store.mute; keep(); paint(); };
 const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {}); else if (!tube.on && v.webkitEnterFullscreen) v.webkitEnterFullscreen(); };
 async function link() { const b = $('#link'); try { await navigator.clipboard.writeText(location.href); b.textContent = 'Copied'; } catch { b.textContent = 'It’s in the address bar'; } setTimeout(() => { b.textContent = 'Copy link'; }, 2500); }
+// the bar along the bottom is a lawn, and the film mows it
+const lawn = el('div', 'lawn'); { const seek = $('#seek'); seek.replaceWith(lawn); lawn.append(el('i'), el('i'), seek); }
 function controls() {
   $('#play').onclick = $('#held').onclick = toggle; $('#back').onclick = () => hop(-10); $('#fwd').onclick = () => hop(10); $('#next').onclick = next; $('#mute').onclick = mute; $('#full').onclick = full; $('#link').onclick = link; $('#shut').onclick = shut;
   $('#go').onclick = () => { if (isAd() && nags < NAG.length - 1) { nags++; tick(); } else next(); };
@@ -240,7 +243,7 @@ function profiles() {
 
 document.querySelectorAll('.flix').forEach(logo);
 try {
-  const r = await fetch('schedule.json'); if (!r.ok) throw 0; S = await r.json();
+  const r = await fetch('schedule.json'); if (!r.ok) throw 0; S = await r.json(); tube.off = S.youtube !== true;
   store.vol ??= 80; store.mute ??= false; if (!S.who[store.who]) store.who = 'jim';
   for (const f of [...S.films, ...S.ads]) ALL[f.id] = { ...f };
   controls(); profiles(); hero(); carry(); shelves(); $('#other').onclick = () => { bill++; hero(); };
