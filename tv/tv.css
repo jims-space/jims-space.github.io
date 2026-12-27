@@ -32,5 +32,11 @@
 #name{font:400 26px/1.1 Anton,Impact,sans-serif;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#seek{flex:1 0 100%;height:24px;min-height:0;margin:0;accent-color:#d3392d;cursor:pointer}#time{font-variant-numeric:tabular-nums;margin:0 8px;white-space:nowrap}#link{margin-left:auto;flex:none}#full{margin-left:auto}#vol{width:110px;accent-color:#fff;min-height:0}#play .b,#play.on .a,#mute .b,#mute.on .a{display:none}#play.on .b,#mute.on .b{display:block}
 #go{position:absolute;z-index:4;right:clamp(12px,2.500vw,36px);bottom:138px;min-height:52px;padding:0 24px;background:#fff;color:#111;font-size:18px;box-shadow:0 4px 20px rgb(0 0 0/.5)}#go:hover{background:#d8d8d8}
 
+/* YouTube's player, with nothing of ours on top of it */
+#stage.yt{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:center;background:#0b0b0d}.yt video,.yt .hud.b,.yt #wait{display:none}.yt .hud.t{position:static;width:100%;grid-row:1;padding-bottom:10px;background:none}
+#tube{grid-row:2;width:min(100vw,calc((100dvh - 150px)*16/9));aspect-ratio:16/9;background:#000}#tube iframe{display:block;width:100%;height:100%;border:0}
+.yt #go{position:static;grid-row:3;justify-self:end;margin:10px clamp(12px,2.500vw,36px) calc(12px + env(safe-area-inset-bottom));box-shadow:none;max-width:calc(100% - 24px)}
+
+@media(max-height:480px){.yt .hud.t{padding-block:2px}.yt #go{min-height:44px;margin-block:4px}#tube{width:min(100vw,calc((100dvh - 104px)*16/9))}}
 @media(max-width:600px){#eps button{grid-template-columns:110px minmax(0,1fr) auto;gap:12px}#eps i{display:none}.acts button{padding:0 18px}.flix{font-size:46px}.fbar p{display:none}#who{margin-left:auto;gap:5px}.fbar{flex-wrap:nowrap}#hero{min-height:560px}#hero>img{height:62%;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.tile{width:66vw;max-width:280px}#vol,#back,#fwd{display:none}.hud button{padding:0 8px}#name{font-size:21px}#time{font-size:15px}}
 @media(prefers-reduced-motion:reduce){#ident .flix{animation:none!important}.tile{transition:none}}

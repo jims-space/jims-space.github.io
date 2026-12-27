@@ -20,11 +20,13 @@ function url(f) {
 }
 function play(i, t = 0) {
   at = (i + list.length) % list.length; from = t; nags = 0; asking = false; hold();
+  const f = it(); if (f.yt && !tube.off && !f.own) return tubePlay();
+  tubeOff(); if (f.backup === false) return fail();
   v.src = url(it()); v.volume = store.vol / 100; v.muted = store.mute; stage.classList.add('waiting');
   history.replaceState(history.state, '', '#' + it().id); paint(); start();
 }
-const start = () => v.play().catch(e => { if (e.name === 'NotAllowedError' && player.open) hold('', 'Play'); });
-function hold(words, button) { const h = $('#held'); h.hidden = button == null; h.replaceChildren(...words ? [words] : [], ...button ? [el('span', '', button)] : []); if (button) { $('#go').hidden = true; h.focus(); } }
+const start = () => tube.on ? tubeStart() : v.play().catch(e => { if (e.name === 'NotAllowedError' && player.open) hold('', 'Play'); });
+function hold(words, button) { const h = $('#held'); h.hidden = button == null; h.replaceChildren(...words ? [words] : [], ...button ? [el('span', '', button)] : []); if (button) { $('#go').hidden = true; h.focus(); } show(); }
 function watch(ids, i, t = 0, linked) {
   list = ids; inARow = 0; broken = 0; const id = ids[i];
   if (!player.open) { if (!linked) { history.pushState({ film: 1 }, '', '#' + id); pushed = true; } player.showModal(); lock(); $('#play').focus(); }
@@ -32,16 +34,49 @@ function watch(ids, i, t = 0, linked) {
 }
 const shut = () => { if (pushed) history.back(); else { history.replaceState(null, '', location.pathname); player.close(); } };
 player.addEventListener('close', () => {
-  endIdent(); pushed = false; if (document.fullscreenElement) document.exitFullscreen(); v.pause(); v.removeAttribute('src'); v.load(); lock(); carry();
+  endIdent(); pushed = false; tubeOff(); if (document.fullscreenElement) document.exitFullscreen(); v.pause(); v.removeAttribute('src'); v.load(); lock(); carry();
   if (ALL[location.hash.slice(1)]) history.replaceState(null, '', location.pathname);
 });
 player.addEventListener('cancel', e => { e.preventDefault(); shut(); });
 const linked = () => { const id = decodeURIComponent(location.hash.slice(1)); if (saga(id)) { if (player.open) player.close(); return open(saga(id)); } if (sheet.open) sheet.close(); if (!ALL[id]) return player.open && player.close(); const row = home(id) ? episodes(home(id), id) : S.rows.map(r => r[1]).find(r => r.includes(id)) || [id]; watch(row, row.indexOf(id), 0, true); };
 addEventListener('popstate', linked);
 
+// Films play from YouTube, in its own player with its own buttons. Its rules say nothing of ours may cover the picture,
+// so the name of the place goes first and our buttons sit outside. If YouTube won't play, our own copy does.
+const tube = { on: false, off: false, ready: false, p: null, state: -1, slow: 0, tick: 0 };
+const now = () => tube.on ? (tube.ready && tube.id === it().yt && tube.p.getCurrentTime?.()) || 0 : v.currentTime, running = () => tube.on ? tube.state === 1 : !v.paused;
+const show = () => { const box = $('#tube'), hide = !tube.on || !!ident || !$('#held').hidden; if (box.hidden !== hide) box.hidden = hide; };
+function tubePlay() {
+  if (!tube.on) { v.pause(); v.removeAttribute('src'); v.load(); tube.on = true; stage.classList.add('yt'); stage.classList.remove('waiting', 'idle'); tube.tick = setInterval(() => { tick(); spot(); }, 500); }
+  tube.id = null; tube.state = -1; show(); history.replaceState(history.state, '', '#' + it().id); paint(); tubeLoad(); if (!ident) tubeStart();
+}
+function tubeLoad() {
+  if (tube.p || tube.asked) return; tube.asked = true;
+  const s = el('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = noTube; document.head.append(s); tube.slow = setTimeout(noTube, 9000);
+  window.onYouTubeIframeAPIReady = () => {
+    if (tube.off) return; tube.p = new YT.Player($('#tube').appendChild(el('div')), {
+      width: '100%', height: '100%', playerVars: { playsinline: 1, rel: 0, origin: location.origin },
+      events: { onReady: () => { if (tube.off) return; clearTimeout(tube.slow); tube.ready = true; if (tube.on && !ident) tubeStart(); }, onStateChange: tubeState, onError: () => { if (tube.on) swap(); } },
+    });
+  };
+}
+function tubeStart() {
+  if (!tube.ready || !player.open || !$('#held').hidden) return; const f = it(); show();
+  if (tube.id === f.yt) return tube.p.playVideo(); tube.id = f.yt; tube.p.loadVideoById({ videoId: f.yt, startSeconds: from || 0 });
+}
+function tubeState({ data }) {
+  if (!tube.on || tube.id !== it().yt) return; const was = tube.state; tube.state = data; clearTimeout(tube.slow);
+  if (data === 3) tube.slow = setTimeout(() => { if (tube.on && tube.state === 3) swap(); }, 10000); // stuck
+  if (data === 1) { if (ident || !$('#held').hidden) return tube.p.pauseVideo(); broken = 0; if (was !== 1) $('#tube').dispatchEvent(new Event('play')); } // the radio listens for that and hushes
+  if (data === 0 && was !== 0) return ended(); paint();
+}
+function tubeOff() { if (!tube.on) return; clearInterval(tube.tick); if (tube.ready) clearTimeout(tube.slow); tube.on = false; tube.id = null; stage.classList.remove('yt'); show(); if (tube.ready) tube.p.stopVideo(); }
+function swap() { const t = now() || from; it().own = true; play(at, t); }
+function noTube() { if (tube.ready || tube.off) return; clearTimeout(tube.slow); tube.off = true; if (tube.on && player.open) play(at, from); }
+
 // the name of the place, over the top while the film loads underneath
 function roll() { $('#ident').hidden = false; clearTimeout(ident); thud(); ident = setTimeout(() => { endIdent(); if (player.open) start(); }, 1250); }
-function endIdent() { clearTimeout(ident); ident = 0; $('#ident').hidden = true; }
+function endIdent() { clearTimeout(ident); ident = 0; $('#ident').hidden = true; show(); }
 function thud() { // two knocks on a hangar door
   if (store.mute || !store.vol) return;
   try {
@@ -56,45 +91,47 @@ function thud() { // two knocks on a hangar door
 // where you'd got to
 const spots = () => store.spot ??= {};
 function forget(id) { if (spots()[id]) { delete store.spot[id]; keep(); } }
-function spot() { const f = it(), t = v.currentTime; if (isAd() || v.paused || Math.abs(t - (spots()[f.id] || 0)) < 5) return; if (t > f.s - 6) return forget(f.id); delete store.spot[f.id]; store.spot[f.id] = t | 0; keep(); }
+function spot() { const f = it(), t = now(); if (isAd() || !running() || Math.abs(t - (spots()[f.id] || 0)) < 5) return; if (t > f.s - 6) return forget(f.id); delete store.spot[f.id]; store.spot[f.id] = t | 0; keep(); }
 
 v.addEventListener('loadedmetadata', () => { if (from) v.currentTime = Math.min(from, v.duration - 1); });
 v.addEventListener('playing', () => { if (ident) return v.pause(); broken = 0; stage.classList.remove('waiting'); hold(); });
 v.addEventListener('waiting', () => stage.classList.add('waiting'));
 v.addEventListener('timeupdate', () => { tick(); spot(); });
-v.addEventListener('ended', () => { forget(it().id); if (++inARow >= 5) { asking = true; hold('Are you still watching, Jim?', 'Apparently'); wake(); } else play(at + 1); });
+v.addEventListener('ended', ended);
+function ended() { forget(it().id); if (++inARow >= 5) { asking = true; hold('Are you still watching, Jim?', 'Apparently'); wake(); } else play(at + 1); }
+function fail() { stage.classList.remove('waiting'); hold('The penguin is standing on the cable', 'Try again'); broken = 2; wake(); }
 v.addEventListener('error', () => {
-  if (!player.open || !v.getAttribute('src')) return; const f = it();
+  if (!player.open || tube.on || !v.getAttribute('src')) return; const f = it();
   if (f.small && !broken) {
     broken = 1; f.swap = !f.swap; // try the other copy
     return play(at, v.currentTime || from);
   }
-  stage.classList.remove('waiting'); hold('The penguin is standing on the cable', 'Try again'); wake();
+  fail();
 });
 for (const e of ['play', 'pause']) v.addEventListener(e, () => { if (player.open) { paint(); wake(); } });
 
 function paint() {
-  const f = it(), run = !v.paused; $('#name').textContent = f.t; v.setAttribute('aria-label', f.t);
+  const f = it(), run = running(); $('#name').textContent = f.t; v.setAttribute('aria-label', f.t);
   $('#play').classList.toggle('on', run); $('#play').setAttribute('aria-label', run ? 'Pause' : 'Play');
   $('#mute').classList.toggle('on', store.mute); $('#mute').setAttribute('aria-label', store.mute ? 'Sound on' : 'Mute'); $('#vol').value = store.mute ? 0 : store.vol; tick();
-  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: f.t, artist: f.by || 'A word from our sponsors', album: 'JimFlix', artwork: [{ src: poster(f.id), sizes: '480x270', type: 'image/webp' }] });
+  if ('mediaSession' in navigator && !tube.on) navigator.mediaSession.metadata = new MediaMetadata({ title: f.t, artist: f.by || 'A word from our sponsors', album: 'JimFlix', artwork: [{ src: poster(f.id), sizes: '480x270', type: 'image/webp' }] });
 }
 const NAG = ['Skip ad', 'No', 'Ask nicely', 'Nearly', 'Fine. Skip'];
 function tick() {
-  const d = v.duration || it().s, t = v.currentTime; if (document.activeElement !== $('#seek') || !dragging) $('#seek').value = t / d * 1000; $('#seek').setAttribute('aria-valuetext', `${mm(t)} of ${mm(d)}`); $('#time').textContent = `${mm(t)} / ${mm(d)}`;
+  const d = (!tube.on && v.duration) || it().s, t = now(); if (document.activeElement !== $('#seek') || !dragging) $('#seek').value = t / d * 1000; $('#seek').setAttribute('aria-valuetext', `${mm(t)} of ${mm(d)}`); $('#time').textContent = `${mm(t)} / ${mm(d)}`;
   // adverts can be skipped, eventually. Films say what's next
-  const go = $('#go'), next = !isAd() && d - t < 9 && t > 5, words = isAd() ? NAG[nags] : `Next: ${ALL[list[(at + 1) % list.length]].t}`; go.hidden = !(isAd() || next) || !$('#held').hidden; if (go.textContent !== words) go.textContent = words;
+  const go = $('#go'), next = !isAd() && (tube.on || (d - t < 9 && t > 5)), words = isAd() ? NAG[nags] : `Next: ${ALL[list[(at + 1) % list.length]].t}`; go.hidden = !(isAd() || next) || !$('#held').hidden; if (go.textContent !== words) go.textContent = words;
 }
 
 /* ---- buttons ---- */
 let dragging = false, dozing = 0;
-function wake() { stage.classList.remove('idle'); clearTimeout(dozing); dozing = setTimeout(() => { if (!v.paused && !dragging) stage.classList.add('idle'); }, 2800); }
-function toggle() { inARow = 0; if (ident) return; if (asking) return play(at + 1); if (v.error) { broken = 0; return play(at, from); } v.paused ? start() : v.pause(); }
-const hop = n => { inARow = 0; if (v.duration) v.currentTime = Math.max(0, Math.min(v.duration - .1, v.currentTime + n)); wake(); };
+function wake() { stage.classList.remove('idle'); clearTimeout(dozing); dozing = setTimeout(() => { if (!v.paused && !dragging && !tube.on) stage.classList.add('idle'); }, 2800); }
+function toggle() { inARow = 0; if (ident) return; if (asking) return play(at + 1); if (broken === 2) { broken = 0; it().own = false; return play(at, from); } if (tube.on) return running() ? tube.p.pauseVideo() : tubeStart(); v.paused ? start() : v.pause(); }
+const hop = n => { inARow = 0; if (tube.on) { if (tube.ready) tube.p.seekTo(Math.max(0, now() + n), true); return; } if (v.duration) v.currentTime = Math.max(0, Math.min(v.duration - .1, v.currentTime + n)); wake(); };
 const next = () => { inARow = 0; endIdent(); forget(it().id); play(at + 1); };
 const loud = n => { store.vol = n; store.mute = !n; v.volume = n / 100; v.muted = store.mute; keep(); paint(); };
-const mute = () => { store.mute = !store.mute; if (!store.mute && !store.vol) store.vol = 60; v.volume = store.vol / 100; v.muted = store.mute; keep(); paint(); };
-const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {}); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); };
+const mute = () => { if (tube.on) { if (tube.ready) tube.p.isMuted() ? tube.p.unMute() : tube.p.mute(); return; } store.mute = !store.mute; if (!store.mute && !store.vol) store.vol = 60; v.volume = store.vol / 100; v.muted = store.mute; keep(); paint(); };
+const full = () => { if (tube.on) return; if (document.fullscreenElement) document.exitFullscreen(); else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {}); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); };
 async function link() { const b = $('#link'); try { await navigator.clipboard.writeText(location.href); b.textContent = 'Copied'; } catch { b.textContent = 'It’s in the address bar'; } setTimeout(() => { b.textContent = 'Copy link'; }, 2500); }
 function controls() {
   $('#play').onclick = $('#held').onclick = toggle; $('#back').onclick = () => hop(-10); $('#fwd').onclick = () => hop(10); $('#next').onclick = next; $('#mute').onclick = mute; $('#full').onclick = full; $('#link').onclick = link; $('#shut').onclick = shut;
@@ -104,13 +141,13 @@ function controls() {
   v.onclick = () => { if (!touch) toggle(); }; v.ondblclick = full;
   stage.addEventListener('pointerdown', e => { if (touch && e.target === v && !stage.classList.contains('idle') && !v.paused) { clearTimeout(dozing); stage.classList.add('idle'); } else wake(); });
   stage.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') wake(); }); stage.addEventListener('focusin', wake);
-  player.addEventListener('keydown', e => {
-    wake(); if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(), on = e.target.tagName;
+  document.addEventListener('keydown', e => {
+    if (!player.open) return; wake(); if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(), on = e.target.tagName;
     if (k === ' ' && on !== 'BUTTON') toggle(); else if (k === 'k') toggle(); else if (k === 'm') mute(); else if (k === 'f') full(); else if (k === 'n') next(); else if (on !== 'INPUT' && k === 'arrowleft') hop(-10); else if (on !== 'INPUT' && k === 'arrowright') hop(10); else return; e.preventDefault();
   });
   if ('mediaSession' in navigator) for (const [a, f] of [['play', toggle], ['pause', toggle], ['nexttrack', next], ['seekbackward', () => hop(-10)], ['seekforward', () => hop(10)]]) try { navigator.mediaSession.setActionHandler(a, f); } catch {}
   // the radio and a film don't talk over each other
-  if (self.BroadcastChannel) new BroadcastChannel('jims-radio').onmessage = () => { if (player.open && !v.paused && !v.muted) v.pause(); };
+  if (self.BroadcastChannel) new BroadcastChannel('jims-radio').onmessage = () => { if (!player.open) return; if (tube.on) { if (running()) tube.p.pauseVideo(); } else if (!v.paused && !v.muted) v.pause(); };
 }
 
 /* ---- the shelves ---- */
