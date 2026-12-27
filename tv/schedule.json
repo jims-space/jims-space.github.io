@@ -5,6 +5,8 @@
     {"id": "tiers", "t": "Injury tiers", "by": "Jims Academy", "s": 113.5, "d": "Three sizes of broken, and why three is the good one.", "small": true},
     {"id": "kevin", "t": "Bomb safety", "by": "Jims Academy", "s": 24.1, "d": "Four rules for being near Kevin. He’d rather you weren’t.", "small": true},
     {"id": "inquiry", "t": "The penguin inquiry", "by": "Jims News", "s": 25.9, "d": "One man, no trousers and seven witnesses who aren’t talking."},
+    {"id": "pits-trailer", "at": "88% 30%", "t": "The Pits: the trailer", "by": "Department of Propaganda", "s": 130.6, "d": "A tired doctor, a penguin on his first day, and a patient who is ticking.", "small": true},
+    {"id": "floundation-trailer", "at": "68% 30%", "t": "Floundation: the trailer", "by": "Department of Propaganda", "s": 127.6, "d": "The Empire falls on Thursday. Bring a kettle.", "small": true},
     {"id": "thaw", "at": "88% 30%", "t": "Thaw & Order: Special Trousers Unit", "by": "Department of Propaganda", "s": 180.8, "d": "One penguin, one pair of trousers and a jury of his friends.", "small": true},
     {"id": "firstday", "t": "Your first day", "by": "Jims Academy", "s": 25.0, "d": "Your grass, your mower and one button.", "small": true},
     {"id": "client", "t": "The client’s guide to a Jims rescue", "by": "Jims Academy", "s": 62.5, "d": "Ten steps from a small problem to a professional.", "small": true},
@@ -40,6 +42,8 @@
   ],
   "series": [
     {"id": "thaw-and-order", "t": "Thaw & Order", "d": "In space, the people are represented by two separate but equally confused groups. These are their trousers.", "eps": [["thaw", "Special Trousers Unit"]], "pic": "thaw", "soon": "Episode 2 is with the jury. The jury is penguins."},
+    {"id": "the-pits", "t": "The Pits", "d": "One hospital, one shift and fifteen hours of it. Nobody has had lunch.", "trailer": "pits-trailer", "soon": "Episode 1 is in the waiting room. The wait is fourteen hours."},
+    {"id": "floundation", "t": "Floundation", "d": "Three clones of one Jim have ruled the galaxy for 400 years. A professor with a ladder says it ends on Thursday.", "trailer": "floundation-trailer", "soon": "Coming Thursday. He didn’t say which one."},
     {"id": "training-academy", "t": "Jims Training Academy", "d": "Five parts on keeping people alive, made by people who mostly did.", "eps": [["tiers", "Injury tiers"], ["beds", "Medical beds"], ["medgun", "The MedGun"], ["comms", "Communication"], ["teamwork", "Teamwork"]], "pic": "teamwork", "soon": "That’s all of it. There may be a test."}
   ],
   "rows": [
@@ -56,7 +60,7 @@
     "client": ["A client", "Before you call us", ["client", "fuel", "tiers", "beds", "ads/doubt", "ads/holdmusic"]]
   },
   "hero": {
-    "jim": ["thaw", "history", "teamwork", "kringle", "jimothy", "medic", "introducing", "kevin", "client", "penguin"],
+    "jim": ["thaw", "pits-trailer", "floundation-trailer", "history", "teamwork", "kringle", "jimothy", "medic", "introducing", "kevin", "client", "penguin"],
     "kevin": ["kevin"],
     "penguin": ["introducing", "thaw"],
     "client": ["client"]

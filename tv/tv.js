@@ -162,7 +162,7 @@ function hero() {
   h.querySelector('img').src = poster(f.id, true); h.style.setProperty('--at', f.at || '50% 30%'); h.querySelector('h2').textContent = f.t; h.querySelector('.blurb').textContent = f.d;
   h.querySelector('.meta').replaceChildren(el('b', '', { kevin: '100% tick', penguin: '1 fish out of 1' }[store.who] || '100% Jim'), el('span', '', mm(f.s)), el('span', '', 'PG, penguin guidance'));
   $('#hplay').onclick = () => watch(order, order.indexOf(f.id));
-  const s = home(f.id); $('#heps').hidden = !s; $('#heps').onclick = () => open(s);
+  const s = home(f.id); $('#heps').hidden = !s; $('#heps').textContent = s?.eps ? 'Episodes' : 'About the series'; $('#heps').onclick = () => open(s);
 }
 const FACE = { jim: ['landing', '0% 3%', 400], kevin: ['kevin', '80% 32%', 330], penguin: ['history', '33% 42%', 420], client: ['ad-holdmusic', '93% 22%', 500] };
 function profiles() {
