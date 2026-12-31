@@ -8,6 +8,7 @@
     {"id": "inquiry", "yt": "iM4udPbTKrA", "t": "The penguin inquiry", "by": "Jims News", "s": 25.9, "d": "One man, no trousers and seven witnesses who aren’t talking."},
     {"id": "pits-trailer", "yt": "-WrR_zDUv08", "at": "88% 30%", "t": "The Pits: the trailer", "by": "Department of Propaganda", "s": 130.6, "d": "A tired doctor, a penguin on his first day, and a patient who is ticking.", "small": true},
     {"id": "floundation-trailer", "yt": "ZorZcXi4lsw", "at": "68% 30%", "t": "Floundation: the trailer", "by": "Department of Propaganda", "s": 127.6, "d": "The Empire falls on Thursday. Bring a kettle.", "small": true},
+    {"id": "new-year", "src": "/films/new-year.mp4", "at": "50% 30%", "t": "The Council Declares New Year", "by": "Department of Propaganda", "s": 61.4, "d": "Passed by one vote to nil, and only four minutes late.", "small": true},
     {"id": "jimgate-trailer", "src": "/films/jimgate-trailer.mp4", "at": "78% 30%", "t": "JimGate JG-\u20601: the trailer", "by": "Department of Propaganda", "s": 153.3, "d": "One gate. One team. One sock.", "small": true},
     {"id": "thaw", "yt": "Ncd_TeXhNAI", "at": "88% 30%", "t": "Thaw & Order: Special Trousers Unit", "by": "Department of Propaganda", "s": 180.8, "d": "One penguin, one pair of trousers and a jury of his friends.", "small": true},
     {"id": "firstday", "yt": "jvt9Gn5At3I", "t": "Your first day", "by": "Jims Academy", "s": 25.0, "d": "Your grass, your mower and one button.", "small": true},
@@ -51,19 +52,19 @@
   ],
   "rows": [
     ["Top five at Jims today", ["history", "thaw", "kringle", "jimothy", "medic"], "top"],
-    ["Documentaries, news and denials", ["thaw", "kringle", "introducing", "jimothy", "history", "inquiry", "rescue"]],
+    ["Documentaries, news and denials", ["new-year", "thaw", "kringle", "introducing", "jimothy", "history", "inquiry", "rescue"]],
     ["The long ones", ["client", "medic", "tiers", "beds", "medgun", "comms", "teamwork"]],
     ["Things going wrong in under 30 seconds", ["firstaid", "landing", "trousers", "airlock", "dying", "fuel", "kettle", "lights", "kevin", "mowing", "firstday", "penguin"]],
     ["The adverts. A limited series in eight parts", ["ads/barry", "ads/kettle", "ads/adopt", "ads/lifts", "ads/drift", "ads/doubt", "ads/trousers", "ads/holdmusic"]]
   ],
   "who": {
     "jim": ["Jim", "Because you’re a Jim", ["firstday", "mowing", "lights", "trousers", "dying", "teamwork"]],
-    "kevin": ["Kevin", "Things that tick", ["kevin", "ads/adopt", "thaw", "medgun", "comms", "teamwork", "kringle"]],
-    "penguin": ["The penguin", "Starring you", ["penguin", "thaw", "introducing", "inquiry", "ads/drift", "history", "ads/lifts", "kringle"]],
+    "kevin": ["Kevin", "Things that tick", ["kevin", "new-year", "ads/adopt", "thaw", "medgun", "comms", "teamwork", "kringle"]],
+    "penguin": ["The penguin", "Starring you", ["penguin", "thaw", "new-year", "introducing", "inquiry", "ads/drift", "history", "ads/lifts", "kringle"]],
     "client": ["A client", "Before you call us", ["client", "fuel", "tiers", "beds", "ads/doubt", "ads/holdmusic"]]
   },
   "hero": {
-    "jim": ["thaw", "jimgate-trailer", "pits-trailer", "floundation-trailer", "history", "teamwork", "kringle", "jimothy", "medic", "introducing", "kevin", "client", "penguin"],
+    "jim": ["new-year", "thaw", "jimgate-trailer", "pits-trailer", "floundation-trailer", "history", "teamwork", "kringle", "jimothy", "medic", "introducing", "kevin", "client", "penguin"],
     "kevin": ["kevin"],
     "penguin": ["introducing", "thaw"],
     "client": ["client"]
